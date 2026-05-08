@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Trip Planner | Multi-Agent AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <main class="container">
+        <header class="header">
+            <h1>Dynamic <span>Trip Planner</span></h1>
+            <p>Powered by our 5-Agent AI Concierge Team</p>
+        </header>
+
+        <section class="glass-panel" id="planner-form-section">
+            <form id="trip-form">
+                <div class="form-group">
+                    <label for="destination">Where do you want to go?</label>
+                    <input type="text" id="destination" placeholder="e.g., Kyoto, Japan" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="start-date">Start Date</label>
+                        <input type="date" id="start-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="end-date">End Date</label>
+                        <input type="date" id="end-date" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="budget">Budget (USD)</label>
+                        <select id="budget" required>
+                            <option value="" disabled selected>Select a budget</option>
+                            <option value="economy">Economy (< $1,500)</option>
+                            <option value="standard">Standard ($1,500 - $3,000)</option>
+                            <option value="luxury">Luxury ($3,000+)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="interests">Interests</label>
+                        <input type="text" id="interests" placeholder="e.g., Food, History, Nature" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    <span>Generate Itinerary</span>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </button>
+            </form>
+        </section>
+
+        <section class="glass-panel hidden" id="loading-section">
+            <div class="agents-status">
+                <h2>Our Agents are Planning...</h2>
+                <ul id="agent-list">
+                    <li id="agent-1" class="agent-item pending">
+                        <div class="agent-icon">🤖</div>
+                        <div class="agent-info">
+                            <h3>Lead Travel Concierge</h3>
+                            <p>Analyzing request & delegating tasks...</p>
+                        </div>
+                        <div class="status-indicator"></div>
+                    </li>
+                    <li id="agent-2" class="agent-item pending">
+                        <div class="agent-icon">✈️</div>
+                        <div class="agent-info">
+                            <h3>Logistics Specialist</h3>
+                            <p>Optimizing travel routes & transfers...</p>
+                        </div>
+                        <div class="status-indicator"></div>
+                    </li>
+                    <li id="agent-3" class="agent-item pending">
+                        <div class="agent-icon">🏨</div>
+                        <div class="agent-info">
+                            <h3>Accommodation Specialist</h3>
+                            <p>Curating the perfect stay...</p>
+                        </div>
+                        <div class="status-indicator"></div>
+                    </li>
+                    <li id="agent-4" class="agent-item pending">
+                        <div class="agent-icon">🗺️</div>
+                        <div class="agent-info">
+                            <h3>Local Culture Guide</h3>
+                            <p>Designing day-by-day experiences...</p>
+                        </div>
+                        <div class="status-indicator"></div>
+                    </li>
+                    <li id="agent-5" class="agent-item pending">
+                        <div class="agent-icon">💰</div>
+                        <div class="agent-info">
+                            <h3>Budget Analyst</h3>
+                            <p>Verifying costs & maximizing value...</p>
+                        </div>
+                        <div class="status-indicator"></div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="glass-panel hidden" id="result-section">
+            <div class="result-header">
+                <h2>Your Bespoke Itinerary</h2>
+                <p id="result-subtitle">Kyoto, Japan • 5 Days • Standard Budget</p>
+            </div>
+            
+            <div class="itinerary-content" id="itinerary-content">
+                <!-- Injected via JS -->
+            </div>
+
+            <button class="secondary-btn" id="reset-btn">Plan Another Trip</button>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
